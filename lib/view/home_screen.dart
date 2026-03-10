@@ -53,92 +53,100 @@ class Homescreen extends StatelessWidget {
             );
           }
 
-          return ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            itemCount: provider.todos.length,
-            itemBuilder: (context, index) {
-              final todo = provider.todos[index];
-              return Card(
-                elevation: 0,
-                color: Colors.grey[100],
-                margin: const EdgeInsets.only(bottom: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  leading: GestureDetector(
-                    onTap: () => provider.toggleTodoCompletion(todo),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: todo.isCompleted
-                            ? Colors.black
-                            : Colors.transparent,
-                        border: Border.all(
-                          color: todo.isCompleted
-                              ? Colors.black
-                              : Colors.grey[400]!,
-                          width: 2,
+          return Center(
+              child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 800),
+                  child: ListView.builder(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    itemCount: provider.todos.length,
+                    itemBuilder: (context, index) {
+                      final todo = provider.todos[index];
+                      return Card(
+                        elevation: 0,
+                        color: Colors.grey[100],
+                        margin: const EdgeInsets.only(bottom: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                      ),
-                      child: todo.isCompleted
-                          ? const Icon(Icons.check,
-                              size: 18, color: Colors.white)
-                          : null,
-                    ),
-                  ),
-                  title: Text(
-                    todo.title,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      decoration:
-                          todo.isCompleted ? TextDecoration.lineThrough : null,
-                      color: todo.isCompleted ? Colors.grey[500] : Colors.black,
-                    ),
-                  ),
-                  subtitle: todo.description.isNotEmpty
-                      ? Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: Text(
-                            todo.description,
-                            style: TextStyle(
-                              color: todo.isCompleted
-                                  ? Colors.grey[400]
-                                  : Colors.grey[700],
-                              decoration: todo.isCompleted
-                                  ? TextDecoration.lineThrough
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 8),
+                          leading: GestureDetector(
+                            onTap: () => provider.toggleTodoCompletion(todo),
+                            child: Container(
+                              width: 28,
+                              height: 28,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: todo.isCompleted
+                                    ? Colors.black
+                                    : Colors.transparent,
+                                border: Border.all(
+                                  color: todo.isCompleted
+                                      ? Colors.black
+                                      : Colors.grey[400]!,
+                                  width: 2,
+                                ),
+                              ),
+                              child: todo.isCompleted
+                                  ? const Icon(Icons.check,
+                                      size: 18, color: Colors.white)
                                   : null,
                             ),
                           ),
-                        )
-                      : null,
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.edit_outlined,
-                            color: Colors.black54),
-                        onPressed: () {
-                          _showTaskDialog(context, todo: todo);
-                        },
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
-                        onPressed: () {
-                          _showDeleteDialog(context, todo.id);
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          );
+                          title: Text(
+                            todo.title,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              decoration: todo.isCompleted
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                              color: todo.isCompleted
+                                  ? Colors.grey[500]
+                                  : Colors.black,
+                            ),
+                          ),
+                          subtitle: todo.description.isNotEmpty
+                              ? Padding(
+                                  padding: const EdgeInsets.only(top: 4.0),
+                                  child: Text(
+                                    todo.description,
+                                    style: TextStyle(
+                                      color: todo.isCompleted
+                                          ? Colors.grey[400]
+                                          : Colors.grey[700],
+                                      decoration: todo.isCompleted
+                                          ? TextDecoration.lineThrough
+                                          : null,
+                                    ),
+                                  ),
+                                )
+                              : null,
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                icon: const Icon(Icons.edit_outlined,
+                                    color: Colors.black54),
+                                onPressed: () {
+                                  _showTaskDialog(context, todo: todo);
+                                },
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline,
+                                    color: Colors.redAccent),
+                                onPressed: () {
+                                  _showDeleteDialog(context, todo.id);
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  )));
         },
       ),
       floatingActionButton: FloatingActionButton(
@@ -154,6 +162,7 @@ class Homescreen extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: 600),
       builder: (context) => TaskDialog(todo: todo),
     );
   }

@@ -39,13 +39,11 @@ class _TaskDialogState extends State<TaskDialog> {
       final provider = context.read<TodoProvider>();
 
       if (widget.todo == null) {
-
         provider.addTodo(
           _titleController.text.trim(),
           _descController.text.trim(),
         );
       } else {
-
         provider.updateTodo(
           widget.todo!,
           _titleController.text.trim(),
@@ -73,44 +71,46 @@ class _TaskDialogState extends State<TaskDialog> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                isEditing ? 'Edit Task' : 'New Task',
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-              const SizedBox(height: 20),
-              CoTextField(
-                hintText: 'Title',
-                controller: _titleController,
-              ),
-              const SizedBox(height: 16),
-              CoTextField(
-                hintText: 'Description',
-                controller: _descController,
-              ),
-              const SizedBox(height: 24),
-              MyButton(
-                onTap: _saveTask,
-                child: Text(
-                  isEditing ? 'UPDATE TASK' : 'ADD TASK',
+        child: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isEditing ? 'Edit Task' : 'New Task',
                   style: const TextStyle(
-                    color: Colors.white,
+                    fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
+                    color: Colors.black,
                   ),
                 ),
-              ),
-              const SizedBox(height: 20),
-            ],
+                const SizedBox(height: 20),
+                CoTextField(
+                  hintText: 'Title',
+                  controller: _titleController,
+                ),
+                const SizedBox(height: 16),
+                CoTextField(
+                  hintText: 'Description',
+                  controller: _descController,
+                ),
+                const SizedBox(height: 24),
+                MyButton(
+                  onTap: _saveTask,
+                  child: Text(
+                    isEditing ? 'UPDATE TASK' : 'ADD TASK',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),

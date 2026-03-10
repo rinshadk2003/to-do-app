@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class MyButton extends StatelessWidget {
-  Widget child;
+  final Widget child;
   final VoidCallback? onTap;
 
   MyButton({super.key, required this.onTap, required this.child});
