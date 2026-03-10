@@ -22,16 +22,26 @@ class TodoProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final snapshot =
-          await _dbRef.orderByChild('userId').equalTo(user.uid).get();
+      final event =
+      await _dbRef.orderByChild('userId').equalTo(user.uid).once();
+
+      final snapshot = event.snapshot;
 
       _todos.clear();
+
       if (snapshot.exists) {
-        final Map<dynamic, dynamic> todosMap =
-            snapshot.value as Map<dynamic, dynamic>;
-        todosMap.forEach((key, value) {
-          _todos.add(Todo.fromMap(value, key));
-        });
+        final data = snapshot.value;
+
+        if (data is Map) {
+          data.forEach((key, value) {
+            if (value is Map) {
+              _todos.add(
+                Todo.fromMap(Map<String, dynamic>.from(value), key.toString()),
+              );
+            }
+          });
+        }
+
         _todos.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       }
     } catch (e) {

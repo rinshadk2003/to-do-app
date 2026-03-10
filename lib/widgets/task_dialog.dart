@@ -39,13 +39,13 @@ class _TaskDialogState extends State<TaskDialog> {
       final provider = context.read<TodoProvider>();
 
       if (widget.todo == null) {
-        // Add new
+
         provider.addTodo(
           _titleController.text.trim(),
           _descController.text.trim(),
         );
       } else {
-        // Edit existing
+
         provider.updateTodo(
           widget.todo!,
           _titleController.text.trim(),

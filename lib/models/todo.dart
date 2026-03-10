@@ -15,14 +15,14 @@ class Todo {
     required this.createdAt,
   });
 
-  factory Todo.fromMap(Map<dynamic, dynamic> map, String id) {
+  factory Todo.fromMap(Map map, String id) {
     return Todo(
       id: id,
-      title: map['title'] ?? '',
-      description: map['description'] ?? '',
-      isCompleted: map['isCompleted'] ?? false,
-      userId: map['userId'] ?? '',
-      createdAt: map['createdAt'] ?? '',
+      title: map['title']?.toString() ?? '',
+      description: map['description']?.toString() ?? '',
+      isCompleted: map['isCompleted'] == true,
+      userId: map['userId']?.toString() ?? '',
+      createdAt: map['createdAt']?.toString() ?? '',
     );
   }
 

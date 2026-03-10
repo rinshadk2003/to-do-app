@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import '../viewmodels/todo_provider.dart';
 import 'home_screen.dart';
 import '../auth/login_screen.dart';
@@ -20,16 +21,17 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _checkLoginAndFetchTodos() async {
-    final prefs = await SharedPreferences.getInstance();
-    bool isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
+    final user = await FirebaseAuth.instance.authStateChanges().first;
 
-    if (isLoggedIn) {
+    if (user != null) {
       if (mounted) {
         await context.read<TodoProvider>().fetchTodos();
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const Homescreen()),
-        );
+        if (mounted) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const Homescreen()),
+          );
+        }
       }
     } else {
       if (mounted) {
